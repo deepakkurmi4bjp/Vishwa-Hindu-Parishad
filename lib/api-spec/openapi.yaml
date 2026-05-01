@@ -1,22 +1,27 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: VHP Bajrang Dal Khand Taradehi - Member Card System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: members
+    description: Member management
+  - name: scans
+    description: QR scan analytics
+  - name: admin
+    description: Admin operations
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +29,221 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /members:
+    get:
+      operationId: listMembers
+      tags: [members]
+      summary: List all members (admin)
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, suspended, all]
+          required: false
+        - name: search
+          in: query
+          schema:
+            type: string
+          required: false
+      responses:
+        "200":
+          description: List of members
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Member"
+    post:
+      operationId: createMember
+      tags: [members]
+      summary: Create a new member
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberCreateInput"
+      responses:
+        "201":
+          description: Member created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Member"
+
+  /members/{id}:
+    get:
+      operationId: getMember
+      tags: [members]
+      summary: Get member by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Member details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Member"
+        "404":
+          description: Member not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: updateMember
+      tags: [members]
+      summary: Update member
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberUpdateInput"
+      responses:
+        "200":
+          description: Updated member
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Member"
+    delete:
+      operationId: deleteMember
+      tags: [members]
+      summary: Delete a member
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /members/{id}/status:
+    patch:
+      operationId: updateMemberStatus
+      tags: [members]
+      summary: Activate or suspend a member
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStatusBody"
+      responses:
+        "200":
+          description: Status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Member"
+
+  /members/verify/{id}:
+    get:
+      operationId: checkMemberValidity
+      tags: [members]
+      summary: Public member verification (QR scan endpoint)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: hash
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: scannerIp
+          in: query
+          schema:
+            type: string
+          required: false
+      responses:
+        "200":
+          description: Member verified
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyResponse"
+        "400":
+          description: Invalid or tampered QR
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyResponse"
+        "404":
+          description: Member not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyResponse"
+
+  /scans:
+    get:
+      operationId: listScans
+      tags: [scans]
+      summary: Get all scan analytics
+      parameters:
+        - name: memberId
+          in: query
+          schema:
+            type: string
+          required: false
+        - name: limit
+          in: query
+          schema:
+            type: integer
+          required: false
+      responses:
+        "200":
+          description: List of scan events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ScanEvent"
+
+  /stats/dashboard:
+    get:
+      operationId: getDashboardStats
+      tags: [admin]
+      summary: Dashboard summary stats
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +254,168 @@ components:
       required:
         - status
 
+    Member:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        address:
+          type: string
+        mobile:
+          type: string
+        membershipNumber:
+          type: string
+        photoUrl:
+          type: string
+        status:
+          type: string
+          enum: [active, suspended]
+        hash:
+          type: string
+        qrData:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - name
+        - address
+        - mobile
+        - membershipNumber
+        - status
+        - hash
+        - qrData
+        - createdAt
+        - updatedAt
+
+    MemberCreateInput:
+      type: object
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        mobile:
+          type: string
+        membershipNumber:
+          type: string
+        photoUrl:
+          type: string
+      required:
+        - name
+        - address
+        - mobile
+        - membershipNumber
+
+    MemberUpdateInput:
+      type: object
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        mobile:
+          type: string
+        membershipNumber:
+          type: string
+        photoUrl:
+          type: string
+
+    UpdateStatusBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [active, suspended]
+      required:
+        - status
+
+    VerifyResponse:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        tampered:
+          type: boolean
+        member:
+          $ref: "#/components/schemas/Member"
+        message:
+          type: string
+      required:
+        - valid
+        - tampered
+        - message
+
+    ScanEvent:
+      type: object
+      properties:
+        id:
+          type: string
+        memberId:
+          type: string
+        memberName:
+          type: string
+        scannedAt:
+          type: string
+        ipAddress:
+          type: string
+        userAgent:
+          type: string
+        valid:
+          type: boolean
+      required:
+        - id
+        - memberId
+        - scannedAt
+        - valid
+
+    DashboardStats:
+      type: object
+      properties:
+        totalMembers:
+          type: integer
+        activeMembers:
+          type: integer
+        suspendedMembers:
+          type: integer
+        totalScans:
+          type: integer
+        scansToday:
+          type: integer
+        recentScans:
+          type: array
+          items:
+            $ref: "#/components/schemas/ScanEvent"
+      required:
+        - totalMembers
+        - activeMembers
+        - suspendedMembers
+        - totalScans
+        - scansToday
+        - recentScans
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+        - message
