@@ -7,7 +7,8 @@ import VerifyPage from "@/pages/verify";
 import AdminDashboard from "@/pages/admin/dashboard";
 import AdminMemberNew from "@/pages/admin/member-new";
 import AdminMemberDetail from "@/pages/admin/member-detail";
-import logoPath from "@assets/Picsart_26-03-16_16-07-43-527_1777651372903.png";
+import vhpLogoPath from "@assets/images_(6)_(5)_1777890316556.jpeg";
+import bajrangLogoPath from "@assets/images_(6)_(6)_1777890214847.jpeg";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -26,7 +27,7 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
       <header className="bg-primary text-primary-foreground shadow-md border-b-4 border-secondary sticky top-0 z-50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-3 hover:opacity-90 transition-opacity">
-            <img src={logoPath} alt="VHP Bajrang Dal" className="h-10 w-10 object-contain bg-white rounded-full p-1" />
+            <img src={vhpLogoPath} alt="VHP Logo" className="h-10 w-10 object-contain bg-white rounded-full p-1" />
             <div>
               <h1 className="font-bold text-lg leading-tight">Admin Dashboard</h1>
               <p className="text-xs text-primary-foreground/80 font-medium">VHP Bajrang Dal Khand Taradehi</p>

@@ -4,7 +4,8 @@ import {
   useCheckMemberValidity, 
   getCheckMemberValidityQueryKey 
 } from "@workspace/api-client-react";
-import logoPath from "@assets/Picsart_26-03-16_16-07-43-527_1777651372903.png";
+import vhpLogoPath from "@assets/images_(6)_(5)_1777890316556.jpeg";
+import bajrangLogoPath from "@assets/images_(6)_(6)_1777890214847.jpeg";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -36,9 +37,12 @@ function WelcomePage() {
     <div className="min-h-[100dvh] flex flex-col items-center justify-center bg-muted/30 p-4">
       <Card className="w-full max-w-md shadow-xl border-t-8 border-t-primary">
         <CardHeader className="text-center pb-2">
-          <div className="flex justify-center mb-6">
+          <div className="flex justify-center gap-4 mb-6">
             <div className="bg-white p-2 rounded-full shadow-md">
-              <img src={logoPath} alt="VHP Bajrang Dal" className="w-32 h-32 object-contain" />
+              <img src={vhpLogoPath} alt="VHP Logo" className="w-20 h-20 object-contain rounded-full" />
+            </div>
+            <div className="bg-white p-2 rounded-full shadow-md">
+              <img src={bajrangLogoPath} alt="Bajrang Dal Logo" className="w-20 h-20 object-contain rounded-full" />
             </div>
           </div>
           <h1 className="text-2xl font-bold text-secondary mb-2">VHP Bajrang Dal</h1>
@@ -138,8 +142,9 @@ function VerificationResult({ id, hash }: { id: string; hash: string }) {
 
   return (
     <div className="min-h-[100dvh] flex flex-col items-center py-10 px-4 bg-muted/30">
-      <div className="w-full max-w-md mb-6 flex justify-center">
-        <img src={logoPath} alt="Logo" className="h-16 object-contain" />
+      <div className="w-full max-w-md mb-6 flex justify-center gap-4">
+        <img src={vhpLogoPath} alt="VHP Logo" className="h-16 object-contain rounded-full bg-white p-1 shadow" />
+        <img src={bajrangLogoPath} alt="Bajrang Dal Logo" className="h-16 object-contain rounded-full bg-white p-1 shadow" />
       </div>
 
       <div className="w-full max-w-md mb-6">

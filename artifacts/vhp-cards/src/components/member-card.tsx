@@ -1,8 +1,9 @@
 import { Member } from "@workspace/api-client-react";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Phone, Hash, UserCircle } from "lucide-react";
-import logoPath from "@assets/Picsart_26-03-16_16-07-43-527_1777651372903.png";
+import vhpLogoPath from "@assets/images_(6)_(5)_1777890316556.jpeg";
+import bajrangLogoPath from "@assets/images_(6)_(6)_1777890214847.jpeg";
 
 export function MemberCard({ member }: { member: Member }) {
   return (
@@ -14,12 +15,15 @@ export function MemberCard({ member }: { member: Member }) {
       {/* Header */}
       <div className="bg-gradient-to-r from-primary to-orange-500 p-4 text-primary-foreground flex items-center justify-between shadow-md relative z-10">
         <div className="flex items-center gap-3">
-          <div className="bg-white p-1 rounded-full shadow-inner">
-            <img src={logoPath} alt="VHP Logo" className="w-12 h-12 object-contain rounded-full" />
+          <div className="bg-white p-1 rounded-full shadow-inner flex-shrink-0">
+            <img src={vhpLogoPath} alt="VHP Logo" className="w-12 h-12 object-contain rounded-full" />
           </div>
-          <div>
-            <h2 className="font-bold text-lg leading-tight uppercase tracking-wide">Vishwa Hindu Parishad</h2>
+          <div className="flex-1 text-center">
+            <h2 className="font-bold text-base leading-tight uppercase tracking-wide">Vishwa Hindu Parishad</h2>
             <p className="text-xs font-semibold text-primary-foreground/90 uppercase tracking-widest">Bajrang Dal Khand Taradehi</p>
+          </div>
+          <div className="bg-white p-1 rounded-full shadow-inner flex-shrink-0">
+            <img src={bajrangLogoPath} alt="Bajrang Dal Logo" className="w-12 h-12 object-contain rounded-full" />
           </div>
         </div>
       </div>
