@@ -1,4 +1,3 @@
-import { useState, useRef } from "react";
 import { useLocation } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,8 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowLeft, UserPlus, Upload, X, UserCircle } from "lucide-react";
+import { Loader2, ArrowLeft, UserPlus } from "lucide-react";
 import { Link } from "wouter";
+import { PhotoUpload } from "@/components/photo-upload";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -20,66 +20,6 @@ const formSchema = z.object({
   address: z.string().min(5, "Address must be at least 5 characters."),
   photoUrl: z.string().optional(),
 });
-
-function PhotoUpload({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!["image/png", "image/jpeg", "image/jpg"].includes(file.type)) {
-      alert("Sirf PNG ya JPG photo upload karein.");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      onChange((ev.target?.result as string) || "");
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const handleRemove = () => {
-    onChange("");
-    if (inputRef.current) inputRef.current.value = "";
-  };
-
-  return (
-    <div className="flex flex-col items-center gap-3">
-      <div
-        className="w-28 h-32 bg-muted rounded-md overflow-hidden border-2 border-dashed border-primary/40 flex items-center justify-center cursor-pointer hover:border-primary transition-colors relative"
-        onClick={() => inputRef.current?.click()}
-      >
-        {value ? (
-          <img src={value} alt="Preview" className="w-full h-full object-cover" />
-        ) : (
-          <div className="flex flex-col items-center gap-1 text-muted-foreground">
-            <UserCircle className="w-10 h-10" />
-            <span className="text-xs text-center px-1">Click to upload</span>
-          </div>
-        )}
-      </div>
-      <div className="flex gap-2">
-        <Button type="button" variant="outline" size="sm" onClick={() => inputRef.current?.click()}>
-          <Upload className="w-4 h-4 mr-1" />
-          {value ? "Change" : "Upload"} Photo
-        </Button>
-        {value && (
-          <Button type="button" variant="ghost" size="sm" onClick={handleRemove}>
-            <X className="w-4 h-4" />
-          </Button>
-        )}
-      </div>
-      <p className="text-[11px] text-muted-foreground">PNG ya JPG • Max 5MB</p>
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/png,image/jpeg,image/jpg"
-        className="hidden"
-        onChange={handleFile}
-      />
-    </div>
-  );
-}
 
 export default function AdminMemberNew() {
   const [, setLocation] = useLocation();
