@@ -58,9 +58,6 @@ export default defineConfig({
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
   },
-  optimizeDeps: {
-    exclude: ["@imgly/background-removal"],
-  },
   server: {
     port,
     strictPort: true,
