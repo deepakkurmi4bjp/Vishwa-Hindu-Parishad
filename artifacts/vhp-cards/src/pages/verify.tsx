@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AlertTriangle, CheckCircle, XCircle, Share2, MapPin, Phone, Hash, MessageCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle, XCircle, Share2, MapPin, Phone, Hash } from "lucide-react";
 import { MemberCard } from "@/components/member-card";
 
 export default function VerifyPage() {
@@ -136,13 +136,6 @@ function VerificationResult({ id, hash }: { id: string; hash: string }) {
     return null; // Should not happen if tampered check passes and there's no error, but type safety
   }
 
-  const isSuspended = !valid && !data.tampered;
-
-  const handleWhatsAppShare = () => {
-    const text = `VHP Bajrang Dal Khand Taradehi - Sadasya Satyapan: Naam : ${member.name} | Sadasyta Kramank : ${member.membershipNumber} | Sthiti : Manya (Valid)`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-  };
-
   return (
     <div className="min-h-[100dvh] flex flex-col items-center py-10 px-4 bg-muted/30">
       <div className="w-full max-w-md mb-6 flex justify-center">
@@ -173,14 +166,7 @@ function VerificationResult({ id, hash }: { id: string; hash: string }) {
         <MemberCard member={member} />
       </div>
 
-      <div className="w-full max-w-md flex flex-col gap-3">
-        <Button 
-          className="w-full py-6 text-lg bg-[#25D366] hover:bg-[#128C7E] text-white flex items-center gap-2"
-          onClick={handleWhatsAppShare}
-        >
-          <MessageCircle className="w-6 h-6" />
-          Verify via WhatsApp
-        </Button>
+      <div className="w-full max-w-md">
         <Link href="/">
           <Button variant="outline" className="w-full py-6 text-lg">
             Scan Another Card
