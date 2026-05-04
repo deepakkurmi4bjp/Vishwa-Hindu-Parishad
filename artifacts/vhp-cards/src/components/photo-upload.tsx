@@ -36,6 +36,8 @@ export function PhotoUpload({ value, onChange }: PhotoUploadProps) {
       const { removeBackground } = await import("@imgly/background-removal");
       const resultBlob = await removeBackground(file, {
         output: { format: "image/png", quality: 0.9 },
+        proxyToWorker: false,
+        model: "small",
       });
 
       const reader = new FileReader();
