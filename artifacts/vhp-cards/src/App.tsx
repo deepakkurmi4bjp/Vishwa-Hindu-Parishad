@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Switch, Route, Router as WouterRouter, Link, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -7,6 +8,7 @@ import VerifyPage from "@/pages/verify";
 import AdminDashboard from "@/pages/admin/dashboard";
 import AdminMemberNew from "@/pages/admin/member-new";
 import AdminMemberDetail from "@/pages/admin/member-detail";
+import { AdminLogin, isAdminAuthenticated, adminLogout } from "@/pages/admin/login";
 import vhpLogoPath from "@assets/images_(6)_(5)_1777890316556.jpeg";
 import bajrangLogoPath from "@assets/images_(6)_(6)_1777890214847.jpeg";
 
@@ -19,7 +21,14 @@ const queryClient = new QueryClient({
   },
 });
 
-function AdminLayout({ children }: { children: React.ReactNode }) {
+function useAdminAuth() {
+  const [authed, setAuthed] = useState(() => isAdminAuthenticated());
+  const refresh = () => setAuthed(isAdminAuthenticated());
+  const logout = () => { adminLogout(); setAuthed(false); };
+  return { authed, refresh, logout };
+}
+
+function AdminLayout({ children, logout }: { children: React.ReactNode; logout: () => void }) {
   const [location] = useLocation();
 
   return (
@@ -34,8 +43,24 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
             </div>
           </Link>
           <nav className="flex items-center gap-4">
-            <Link href="/admin" className={`text-sm font-medium hover:underline ${location === '/admin' ? 'underline' : ''}`}>Dashboard</Link>
-            <Link href="/admin/members/new" className={`text-sm font-medium hover:underline ${location === '/admin/members/new' ? 'underline' : ''}`}>Add Member</Link>
+            <Link
+              href="/admin"
+              className={`text-sm font-medium hover:underline ${location === '/admin' ? 'underline' : ''}`}
+            >
+              Dashboard
+            </Link>
+            <Link
+              href="/admin/members/new"
+              className={`text-sm font-medium hover:underline ${location === '/admin/members/new' ? 'underline' : ''}`}
+            >
+              Add Member
+            </Link>
+            <button
+              onClick={logout}
+              className="text-sm font-medium text-primary-foreground/80 hover:text-primary-foreground hover:underline transition-colors"
+            >
+              Logout
+            </button>
           </nav>
         </div>
       </header>
@@ -46,31 +71,38 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
+function AdminSection() {
+  const { authed, refresh, logout } = useAdminAuth();
+  const [location] = useLocation();
+
+  if (!authed) {
+    return <AdminLogin onSuccess={refresh} />;
+  }
+
+  const renderPage = () => {
+    if (location === "/admin/members/new") return <AdminMemberNew />;
+    const memberMatch = location.match(/^\/admin\/members\/([^/]+)$/);
+    if (memberMatch) return <AdminMemberDetail params={{ id: memberMatch[1] }} />;
+    return <AdminDashboard />;
+  };
+
+  return (
+    <AdminLayout logout={logout}>
+      {renderPage()}
+    </AdminLayout>
+  );
+}
+
 function Router() {
+  const [location] = useLocation();
+
+  if (location.startsWith("/admin")) {
+    return <AdminSection />;
+  }
+
   return (
     <Switch>
       <Route path="/" component={VerifyPage} />
-      <Route path="/admin">
-        {() => (
-          <AdminLayout>
-            <AdminDashboard />
-          </AdminLayout>
-        )}
-      </Route>
-      <Route path="/admin/members/new">
-         {() => (
-          <AdminLayout>
-            <AdminMemberNew />
-          </AdminLayout>
-        )}
-      </Route>
-      <Route path="/admin/members/:id">
-         {(params) => (
-          <AdminLayout>
-            <AdminMemberDetail params={params} />
-          </AdminLayout>
-        )}
-      </Route>
       <Route component={NotFound} />
     </Switch>
   );

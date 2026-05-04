@@ -104,8 +104,8 @@ router.post("/members", async (req, res): Promise<void> => {
       })
       .returning();
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : String(err);
-    if (msg.includes("unique") || msg.includes("duplicate")) {
+    const fullMsg = JSON.stringify(err) + (err instanceof Error ? err.message + (err.cause instanceof Error ? err.cause.message : "") : String(err));
+    if (fullMsg.includes("unique") || fullMsg.includes("duplicate")) {
       res.status(409).json({ error: "Conflict", message: "Membership number already exists" });
     } else {
       req.log.error({ err }, "Failed to create member");
