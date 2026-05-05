@@ -356,11 +356,6 @@ export default function AdminMemberDetail({ params }: { params: { id: string } }
             <MemberCard member={member} />
           </div>
 
-          {/* Print-only: PrintCard displayed at exact dimensions */}
-          <div className="hidden print:block">
-            <PrintCard ref={printCardRef} member={member} />
-          </div>
-
           <Card className="print:hidden border-t-4 border-t-secondary shadow-md">
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
@@ -439,14 +434,14 @@ export default function AdminMemberDetail({ params }: { params: { id: string } }
         </div>
       </div>
 
-      {/* ── Hidden PrintCard for html2canvas download ── */}
+      {/* ── PrintCard: hidden on screen, used for both download & print ── */}
       <div
+        id="vhp-print-card"
         style={{
           position: "fixed",
           left: "-9999px",
           top: 0,
           pointerEvents: "none",
-          zIndex: -1,
         }}
         aria-hidden="true"
       >

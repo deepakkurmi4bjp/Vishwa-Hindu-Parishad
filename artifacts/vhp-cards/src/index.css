@@ -198,22 +198,27 @@
 /* ── Print styles: show only the PrintCard at exact credit-card dimensions ── */
 @media print {
   @page {
-    size: 85.60mm 53.98mm;
+    size: 85.60mm 53.98mm landscape;
     margin: 0;
   }
 
-  body > * {
-    display: none !important;
+  /* Hide everything */
+  body * {
+    visibility: hidden !important;
   }
 
-  /* The hidden PrintCard is brought into view */
-  #print-card-portal {
-    display: block !important;
+  /* Show only the print card */
+  #vhp-print-card,
+  #vhp-print-card * {
+    visibility: visible !important;
+  }
+
+  /* Position it at top-left of the page */
+  #vhp-print-card {
     position: fixed !important;
-    inset: 0 !important;
     left: 0 !important;
     top: 0 !important;
-    z-index: 9999 !important;
+    z-index: 99999 !important;
   }
 }
 
