@@ -8,6 +8,8 @@ export const membersTable = pgTable("members", {
   address: text("address").notNull(),
   mobile: text("mobile").notNull(),
   membershipNumber: text("membership_number").notNull().unique(),
+  designation: text("designation"),
+  workplace: text("workplace"),
   photoUrl: text("photo_url"),
   status: text("status").notNull().default("active"),
   hash: text("hash").notNull(),

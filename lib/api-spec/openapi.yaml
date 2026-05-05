@@ -267,6 +267,10 @@ components:
           type: string
         membershipNumber:
           type: string
+        designation:
+          type: string
+        workplace:
+          type: string
         photoUrl:
           type: string
         status:
@@ -303,6 +307,10 @@ components:
           type: string
         membershipNumber:
           type: string
+        designation:
+          type: string
+        workplace:
+          type: string
         photoUrl:
           type: string
       required:
@@ -321,6 +329,10 @@ components:
         mobile:
           type: string
         membershipNumber:
+          type: string
+        designation:
+          type: string
+        workplace:
           type: string
         photoUrl:
           type: string

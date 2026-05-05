@@ -31,7 +31,7 @@ Full-stack digital membership card management system for "Vishwa Hindu Parishad 
 
 ## DB Schema
 
-- `members` — id (uuid), name, address, mobile, membership_number (unique), photo_url (base64 JPEG), status (active/suspended), hash, qr_data (base64 PNG), created_at, updated_at
+- `members` — id (uuid), name, address, mobile, membership_number (unique), designation (nullable), workplace (nullable), photo_url (base64 JPEG), status (active/suspended), hash, qr_data (base64 PNG), created_at, updated_at
 - `scan_events` — id, member_id, member_name, ip_address, user_agent, valid (bool), scanned_at
 
 ## Important Files

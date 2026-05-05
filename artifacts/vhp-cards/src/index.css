@@ -194,3 +194,26 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
 }
+
+/* ── Print styles: show only the PrintCard at exact credit-card dimensions ── */
+@media print {
+  @page {
+    size: 85.60mm 53.98mm;
+    margin: 0;
+  }
+
+  body > * {
+    display: none !important;
+  }
+
+  /* The hidden PrintCard is brought into view */
+  #print-card-portal {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    left: 0 !important;
+    top: 0 !important;
+    z-index: 9999 !important;
+  }
+}
+

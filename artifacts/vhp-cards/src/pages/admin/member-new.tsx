@@ -18,6 +18,8 @@ const formSchema = z.object({
   membershipNumber: z.string().min(1, "Membership number is required."),
   mobile: z.string().min(10, "Mobile number must be at least 10 digits."),
   address: z.string().min(5, "Address must be at least 5 characters."),
+  designation: z.string().optional(),
+  workplace: z.string().optional(),
   photoUrl: z.string().optional(),
 });
 
@@ -33,13 +35,22 @@ export default function AdminMemberNew() {
       membershipNumber: "",
       mobile: "",
       address: "",
+      designation: "",
+      workplace: "",
       photoUrl: "",
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     createMember.mutate(
-      { data: { ...values, photoUrl: values.photoUrl || undefined } },
+      {
+        data: {
+          ...values,
+          photoUrl: values.photoUrl || undefined,
+          designation: values.designation || undefined,
+          workplace: values.workplace || undefined,
+        },
+      },
       {
         onSuccess: (member) => {
           toast({
@@ -111,7 +122,7 @@ export default function AdminMemberNew() {
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Full Name / पूरा नाम</FormLabel>
+                        <FormLabel>Full Name / पूरा नाम *</FormLabel>
                         <FormControl>
                           <Input placeholder="Enter full name" {...field} />
                         </FormControl>
@@ -124,9 +135,35 @@ export default function AdminMemberNew() {
                     name="membershipNumber"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Membership No. / सदस्यता क्रमांक</FormLabel>
+                        <FormLabel>Membership No. / सदस्यता क्रमांक *</FormLabel>
                         <FormControl>
-                          <Input placeholder="Enter membership number" {...field} />
+                          <Input placeholder="e.g. BD-TAR-2024-004" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="designation"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>पद / Designation</FormLabel>
+                        <FormControl>
+                          <Input placeholder="e.g. कार्यकर्ता, संयोजक..." {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="workplace"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>कार्यक्षेत्र / Workplace</FormLabel>
+                        <FormControl>
+                          <Input placeholder="e.g. वार्ड 5, Taradehi Block..." {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -137,7 +174,7 @@ export default function AdminMemberNew() {
                     name="mobile"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Mobile Number / मोबाइल नंबर</FormLabel>
+                        <FormLabel>Mobile Number / मोबाइल नंबर *</FormLabel>
                         <FormControl>
                           <Input placeholder="Enter 10-digit mobile number" {...field} />
                         </FormControl>
@@ -150,7 +187,7 @@ export default function AdminMemberNew() {
                     name="address"
                     render={({ field }) => (
                       <FormItem className="md:col-span-2">
-                        <FormLabel>Full Address / पूरा पता</FormLabel>
+                        <FormLabel>Full Address / पूरा पता *</FormLabel>
                         <FormControl>
                           <Textarea
                             placeholder="Enter complete residential address"

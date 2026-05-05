@@ -22,6 +22,8 @@ export interface Member {
   address: string;
   mobile: string;
   membershipNumber: string;
+  designation?: string;
+  workplace?: string;
   photoUrl?: string;
   status: MemberStatus;
   hash: string;
@@ -35,6 +37,8 @@ export interface MemberCreateInput {
   address: string;
   mobile: string;
   membershipNumber: string;
+  designation?: string;
+  workplace?: string;
   photoUrl?: string;
 }
 
@@ -43,6 +47,8 @@ export interface MemberUpdateInput {
   address?: string;
   mobile?: string;
   membershipNumber?: string;
+  designation?: string;
+  workplace?: string;
   photoUrl?: string;
 }
 
