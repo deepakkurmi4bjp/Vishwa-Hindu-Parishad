@@ -5,6 +5,16 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Hash, MapPin, Phone, UserCircle, Briefcase, Building2 } from "lucide-react";
 import vhpLogoPath from "@assets/images_(6)_(5)_1777890316556.jpeg";
 import bajrangLogoPath from "@assets/images_(6)_(6)_1777890214847.jpeg";
+import signaturePath from "@assets/signature_lodhi.png";
+
+const HEADING_LINE1 = "विश्व हिन्दू परिषद";
+const HEADING_LINE2 = "बजरंग दल — दुर्गा वाहीनी";
+const HEADING_SUB = "खण्ड तारादेही";
+
+const ISSUER_LABEL = "जारीकर्ता";
+const ISSUER_NAME = "ठा. राजेंद्र सिंह लोधी";
+const ISSUER_TITLE = "अध्यक्ष";
+const ISSUER_ORG = "विश्व हिन्दू परिषद खण्ड तारादेही";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Screen preview card (large, visually rich)
@@ -20,8 +30,9 @@ export function MemberCard({ member }: { member: Member }) {
           <img src={vhpLogoPath} alt="VHP" className="w-11 h-11 object-contain rounded-full" />
         </div>
         <div className="flex-1 text-center px-2">
-          <h2 className="font-bold text-base leading-tight uppercase tracking-wide">Vishwa Hindu Parishad</h2>
-          <p className="text-xs font-semibold text-primary-foreground/90 uppercase tracking-widest">Bajrang Dal — Khand Taradehi</p>
+          <h2 className="font-bold text-base leading-tight tracking-wide">{HEADING_LINE1}</h2>
+          <p className="text-xs font-semibold text-primary-foreground/95 tracking-wide">{HEADING_LINE2}</p>
+          <p className="text-[10px] font-medium text-primary-foreground/85 tracking-widest mt-0.5">{HEADING_SUB}</p>
         </div>
         <div className="bg-white p-1 rounded-full shadow-inner flex-shrink-0">
           <img src={bajrangLogoPath} alt="BD" className="w-11 h-11 object-contain rounded-full" />
@@ -30,7 +41,7 @@ export function MemberCard({ member }: { member: Member }) {
 
       <CardContent className="p-0 flex-1 flex flex-col bg-white relative z-10">
         {/* Watermark */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0" style={{ top: "70px", bottom: "100px" }}>
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0" style={{ top: "70px", bottom: "140px" }}>
           <img src={bajrangLogoPath} alt="" className="w-48 h-48 object-contain opacity-[0.06]" />
         </div>
 
@@ -64,7 +75,6 @@ export function MemberCard({ member }: { member: Member }) {
               <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider mb-0.5">नाम / Name</p>
               <h3 className="font-bold text-xl leading-none text-foreground">{member.name}</h3>
             </div>
-
             {member.designation && (
               <div className="flex items-start gap-2">
                 <Briefcase className="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0" />
@@ -74,7 +84,6 @@ export function MemberCard({ member }: { member: Member }) {
                 </div>
               </div>
             )}
-
             {member.workplace && (
               <div className="flex items-start gap-2">
                 <Building2 className="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0" />
@@ -84,7 +93,6 @@ export function MemberCard({ member }: { member: Member }) {
                 </div>
               </div>
             )}
-
             <div className="space-y-1.5">
               <div className="flex items-start gap-2">
                 <Hash className="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0" />
@@ -111,23 +119,34 @@ export function MemberCard({ member }: { member: Member }) {
           </div>
         </div>
 
-        {/* QR footer */}
-        <div className="mt-auto border-t border-gray-100 bg-gray-50/50 flex items-center justify-between p-4 relative z-10">
-          <div className="flex flex-col w-full pr-4">
-            <p className="text-[10px] text-muted-foreground mb-1 leading-tight">
-              Scan QR code to verify this membership card. Property of VHP Bajrang Dal.
-            </p>
-            <p className="text-[8px] font-mono text-muted-foreground/50 truncate w-full">{member.hash}</p>
+        {/* QR + Issuer footer */}
+        <div className="mt-auto border-t border-gray-100 bg-gradient-to-r from-orange-50 to-amber-50 flex items-center justify-between p-4 gap-3 relative z-10">
+          {/* Issuer info */}
+          <div className="flex flex-col items-start">
+            <img src={signaturePath} alt="Signature" className="h-10 object-contain mb-0.5" />
+            <p className="text-[9px] text-muted-foreground font-semibold uppercase tracking-wide">{ISSUER_LABEL}</p>
+            <p className="text-xs font-bold text-foreground leading-tight">{ISSUER_NAME}</p>
+            <p className="text-[9px] text-muted-foreground leading-tight">{ISSUER_TITLE}</p>
+            <p className="text-[9px] text-primary font-medium leading-tight">{ISSUER_ORG}</p>
           </div>
-          <div className="flex-shrink-0 bg-white p-1.5 rounded-lg shadow-sm border border-gray-200">
-            {member.qrData ? (
-              <img src={member.qrData} alt="QR Code" className="w-20 h-20" />
-            ) : (
-              <div className="w-20 h-20 bg-muted flex items-center justify-center">
-                <span className="text-xs text-muted-foreground">No QR</span>
-              </div>
-            )}
+          {/* QR */}
+          <div className="flex flex-col items-center flex-shrink-0">
+            <div className="bg-white p-1.5 rounded-lg shadow-sm border border-gray-200">
+              {member.qrData ? (
+                <img src={member.qrData} alt="QR Code" className="w-20 h-20" />
+              ) : (
+                <div className="w-20 h-20 bg-muted flex items-center justify-center">
+                  <span className="text-xs text-muted-foreground">No QR</span>
+                </div>
+              )}
+            </div>
+            <p className="text-[9px] text-muted-foreground mt-1">Scan to Verify</p>
           </div>
+        </div>
+
+        {/* Hash strip */}
+        <div className="px-4 pb-2 relative z-10">
+          <p className="text-[7px] font-mono text-muted-foreground/40 truncate">{member.hash}</p>
         </div>
       </CardContent>
     </Card>
@@ -136,8 +155,7 @@ export function MemberCard({ member }: { member: Member }) {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PrintCard — exact 85.60mm × 53.98mm (ISO 7810 ID-1 credit card size)
-// Bajrang Dal logo as background watermark; all member details fully visible.
-// All styles are inline so html2canvas captures them correctly at 600 DPI.
+// All styles inline for html2canvas compatibility at 600 DPI.
 // ─────────────────────────────────────────────────────────────────────────────
 export const PrintCard = forwardRef<HTMLDivElement, { member: Member }>(
   function PrintCard({ member }, ref) {
@@ -149,7 +167,7 @@ export const PrintCard = forwardRef<HTMLDivElement, { member: Member }>(
         style={{
           width: "85.60mm",
           height: "53.98mm",
-          fontFamily: "Arial, Helvetica, sans-serif",
+          fontFamily: "'Noto Sans Devanagari', Arial, Helvetica, sans-serif",
           backgroundColor: "#ffffff",
           display: "flex",
           flexDirection: "column",
@@ -163,12 +181,12 @@ export const PrintCard = forwardRef<HTMLDivElement, { member: Member }>(
         {/* ── Header ── */}
         <div
           style={{
-            background: "linear-gradient(90deg, #9a3412 0%, #ea580c 50%, #f97316 100%)",
-            padding: "1mm 2mm",
+            background: "linear-gradient(90deg, #9a3412 0%, #ea580c 55%, #f97316 100%)",
+            padding: "0.8mm 2mm",
             display: "flex",
             alignItems: "center",
             gap: "1.5mm",
-            height: "11mm",
+            height: "12mm",
             flexShrink: 0,
             boxSizing: "border-box",
           }}
@@ -177,7 +195,7 @@ export const PrintCard = forwardRef<HTMLDivElement, { member: Member }>(
             src={vhpLogoPath}
             alt="VHP"
             style={{
-              width: "8mm", height: "8mm",
+              width: "9mm", height: "9mm",
               borderRadius: "50%",
               background: "white",
               padding: "0.5mm",
@@ -188,25 +206,32 @@ export const PrintCard = forwardRef<HTMLDivElement, { member: Member }>(
           />
           <div style={{ flex: 1, textAlign: "center" }}>
             <div style={{
-              color: "white", fontWeight: "bold",
-              fontSize: "6.5pt", letterSpacing: "0.4mm",
-              textTransform: "uppercase", lineHeight: 1.2,
+              color: "white", fontWeight: "900",
+              fontSize: "6.8pt", letterSpacing: "0.2mm",
+              lineHeight: 1.15,
             }}>
-              VISHWA HINDU PARISHAD
+              {HEADING_LINE1}
             </div>
             <div style={{
               color: "rgba(255,255,255,0.95)",
-              fontSize: "4.2pt", letterSpacing: "0.2mm",
-              textTransform: "uppercase", lineHeight: 1.3,
+              fontSize: "5pt", letterSpacing: "0.1mm",
+              lineHeight: 1.2, fontWeight: "700",
             }}>
-              BAJRANG DAL — KHAND TARADEHI
+              {HEADING_LINE2}
+            </div>
+            <div style={{
+              color: "rgba(255,255,255,0.85)",
+              fontSize: "4pt", letterSpacing: "0.3mm",
+              lineHeight: 1.2, fontWeight: "500",
+            }}>
+              {HEADING_SUB}
             </div>
           </div>
           <img
             src={bajrangLogoPath}
             alt="BD"
             style={{
-              width: "8mm", height: "8mm",
+              width: "9mm", height: "9mm",
               borderRadius: "50%",
               background: "white",
               padding: "0.5mm",
@@ -222,7 +247,7 @@ export const PrintCard = forwardRef<HTMLDivElement, { member: Member }>(
           style={{
             flex: 1,
             display: "flex",
-            padding: "1.2mm 1.8mm 1mm 1.8mm",
+            padding: "1mm 1.8mm 0.8mm 1.8mm",
             gap: "1.5mm",
             position: "relative",
             overflow: "hidden",
@@ -237,8 +262,8 @@ export const PrintCard = forwardRef<HTMLDivElement, { member: Member }>(
               top: "50%",
               left: "50%",
               transform: "translate(-50%, -50%)",
-              width: "32mm",
-              height: "32mm",
+              width: "28mm",
+              height: "28mm",
               opacity: 0.07,
               pointerEvents: "none",
               zIndex: 0,
@@ -268,8 +293,8 @@ export const PrintCard = forwardRef<HTMLDivElement, { member: Member }>(
           >
             <div
               style={{
-                width: "17mm",
-                height: "22mm",
+                width: "16mm",
+                height: "19mm",
                 border: "0.6mm solid #f97316",
                 borderRadius: "1mm",
                 overflow: "hidden",
@@ -305,24 +330,20 @@ export const PrintCard = forwardRef<HTMLDivElement, { member: Member }>(
                     padding: "0.3mm 0.8mm",
                     transform: "rotate(-30deg)",
                     borderRadius: "0.5mm",
-                    letterSpacing: "0.1mm",
                   }}>
                     SUSPENDED
                   </div>
                 </div>
               )}
             </div>
-
-            {/* Status badge */}
             <div
               style={{
-                fontSize: "3pt",
-                fontWeight: "bold",
-                padding: "0.4mm 2mm",
+                fontSize: "2.8pt", fontWeight: "bold",
+                padding: "0.4mm 1.5mm",
                 borderRadius: "1mm",
                 backgroundColor: suspended ? "#dc2626" : "#16a34a",
                 color: "white",
-                letterSpacing: "0.15mm",
+                letterSpacing: "0.1mm",
                 textAlign: "center",
                 whiteSpace: "nowrap",
               }}
@@ -337,123 +358,53 @@ export const PrintCard = forwardRef<HTMLDivElement, { member: Member }>(
               flex: 1,
               display: "flex",
               flexDirection: "column",
-              gap: "0.55mm",
+              gap: "0.5mm",
               overflow: "hidden",
               zIndex: 1,
               position: "relative",
             }}
           >
-            {/* Name */}
             <div>
               <div style={{
-                fontSize: "2.8pt", color: "#6b7280",
-                textTransform: "uppercase", letterSpacing: "0.15mm",
-                lineHeight: 1,
-              }}>
-                नाम / NAME
-              </div>
+                fontSize: "2.5pt", color: "#6b7280",
+                textTransform: "uppercase", letterSpacing: "0.12mm", lineHeight: 1,
+              }}>नाम / NAME</div>
               <div style={{
-                fontSize: "8pt", fontWeight: "900",
+                fontSize: "7.5pt", fontWeight: "900",
                 color: "#111827", lineHeight: 1.1,
-                letterSpacing: "0.05mm",
               }}>
                 {member.name}
               </div>
             </div>
 
-            {/* Divider after name */}
-            <div style={{ height: "0.2mm", background: "#f97316", margin: "0.3mm 0", opacity: 0.5 }} />
+            <div style={{ height: "0.2mm", background: "#f97316", opacity: 0.5, margin: "0.2mm 0" }} />
 
-            {/* Designation */}
             {member.designation && (
               <div style={{ display: "flex", gap: "0.8mm", alignItems: "baseline" }}>
-                <span style={{
-                  fontSize: "2.8pt", color: "#6b7280",
-                  textTransform: "uppercase", letterSpacing: "0.12mm",
-                  flexShrink: 0, minWidth: "6mm",
-                }}>
-                  पद
-                </span>
-                <span style={{
-                  fontSize: "5pt", fontWeight: "700",
-                  color: "#c2400c", lineHeight: 1.2,
-                }}>
-                  {member.designation}
-                </span>
+                <span style={{ fontSize: "2.5pt", color: "#6b7280", textTransform: "uppercase", flexShrink: 0, minWidth: "5.5mm" }}>पद</span>
+                <span style={{ fontSize: "4.8pt", fontWeight: "700", color: "#c2400c", lineHeight: 1.2 }}>{member.designation}</span>
               </div>
             )}
-
-            {/* Workplace */}
             {member.workplace && (
               <div style={{ display: "flex", gap: "0.8mm", alignItems: "baseline" }}>
-                <span style={{
-                  fontSize: "2.8pt", color: "#6b7280",
-                  textTransform: "uppercase", letterSpacing: "0.12mm",
-                  flexShrink: 0, minWidth: "6mm",
-                }}>
-                  क्षेत्र
-                </span>
-                <span style={{
-                  fontSize: "4.5pt", color: "#374151", lineHeight: 1.2,
-                }}>
-                  {member.workplace}
-                </span>
+                <span style={{ fontSize: "2.5pt", color: "#6b7280", textTransform: "uppercase", flexShrink: 0, minWidth: "5.5mm" }}>क्षेत्र</span>
+                <span style={{ fontSize: "4.2pt", color: "#374151", lineHeight: 1.2 }}>{member.workplace}</span>
               </div>
             )}
 
-            {/* Thin divider */}
-            <div style={{ height: "0.15mm", background: "#e5e7eb", margin: "0.2mm 0" }} />
+            <div style={{ height: "0.15mm", background: "#e5e7eb", margin: "0.1mm 0" }} />
 
-            {/* ID */}
             <div style={{ display: "flex", gap: "0.8mm", alignItems: "center" }}>
-              <span style={{
-                fontSize: "2.8pt", color: "#6b7280",
-                textTransform: "uppercase", letterSpacing: "0.12mm",
-                flexShrink: 0, minWidth: "6mm",
-              }}>
-                ID
-              </span>
-              <span style={{
-                fontSize: "4.8pt", fontWeight: "bold",
-                fontFamily: "Courier New, Courier, monospace",
-                color: "#1e40af", letterSpacing: "0.1mm",
-              }}>
-                {member.membershipNumber}
-              </span>
+              <span style={{ fontSize: "2.5pt", color: "#6b7280", textTransform: "uppercase", flexShrink: 0, minWidth: "5.5mm" }}>ID</span>
+              <span style={{ fontSize: "4.5pt", fontWeight: "bold", fontFamily: "Courier New, monospace", color: "#1e40af", letterSpacing: "0.08mm" }}>{member.membershipNumber}</span>
             </div>
-
-            {/* Mobile */}
             <div style={{ display: "flex", gap: "0.8mm", alignItems: "center" }}>
-              <span style={{
-                fontSize: "2.8pt", color: "#6b7280",
-                textTransform: "uppercase", letterSpacing: "0.12mm",
-                flexShrink: 0, minWidth: "6mm",
-              }}>
-                मोबाइल
-              </span>
-              <span style={{ fontSize: "4.8pt", color: "#111827", fontWeight: "600" }}>
-                {member.mobile}
-              </span>
+              <span style={{ fontSize: "2.5pt", color: "#6b7280", textTransform: "uppercase", flexShrink: 0, minWidth: "5.5mm" }}>मोबाइल</span>
+              <span style={{ fontSize: "4.5pt", color: "#111827", fontWeight: "600" }}>{member.mobile}</span>
             </div>
-
-            {/* Address */}
             <div style={{ display: "flex", gap: "0.8mm", alignItems: "flex-start" }}>
-              <span style={{
-                fontSize: "2.8pt", color: "#6b7280",
-                textTransform: "uppercase", letterSpacing: "0.12mm",
-                flexShrink: 0, minWidth: "6mm",
-                paddingTop: "0.3mm",
-              }}>
-                पता
-              </span>
-              <span style={{
-                fontSize: "4pt", color: "#374151",
-                lineHeight: 1.3,
-                wordBreak: "break-word",
-                overflowWrap: "break-word",
-              }}>
-                {member.address}
-              </span>
+              <span style={{ fontSize: "2.5pt", color: "#6b7280", textTransform: "uppercase", flexShrink: 0, minWidth: "5.5mm", paddingTop: "0.3mm" }}>पता</span>
+              <span style={{ fontSize: "3.8pt", color: "#374151", lineHeight: 1.3, wordBreak: "break-word", overflowWrap: "break-word" }}>{member.address}</span>
             </div>
           </div>
 
@@ -481,53 +432,92 @@ export const PrintCard = forwardRef<HTMLDivElement, { member: Member }>(
               }}
             >
               {member.qrData ? (
-                <img
-                  src={member.qrData}
-                  alt="QR"
-                  style={{ width: "17mm", height: "17mm", display: "block" }}
-                />
+                <img src={member.qrData} alt="QR" style={{ width: "16mm", height: "16mm", display: "block" }} />
               ) : (
-                <div style={{ width: "17mm", height: "17mm", backgroundColor: "#f5f5f5" }} />
+                <div style={{ width: "16mm", height: "16mm", backgroundColor: "#f5f5f5" }} />
               )}
             </div>
-            <div style={{
-              fontSize: "2.8pt", color: "#6b7280",
-              textAlign: "center", lineHeight: 1.2,
-            }}>
+            <div style={{ fontSize: "2.6pt", color: "#6b7280", textAlign: "center", lineHeight: 1.2 }}>
               Scan to<br />Verify
             </div>
           </div>
         </div>
 
-        {/* ── Footer ── */}
+        {/* ── Footer with Signature + Issuer ── */}
         <div
           style={{
             background: "linear-gradient(90deg, #fff7ed 0%, #fef3c7 100%)",
             borderTop: "0.3mm solid #fed7aa",
-            padding: "0.7mm 2mm",
+            padding: "0.6mm 2mm 0.6mm 2mm",
             display: "flex",
-            alignItems: "center",
+            alignItems: "flex-end",
             justifyContent: "space-between",
             flexShrink: 0,
-            height: "5.5mm",
+            height: "13.5mm",
             boxSizing: "border-box",
           }}
         >
+          {/* Left: hash */}
           <div style={{
-            fontSize: "2.3pt", color: "#9ca3af",
-            fontFamily: "Courier New, Courier, monospace",
-            overflow: "hidden", textOverflow: "ellipsis",
-            whiteSpace: "nowrap", maxWidth: "62mm",
-            letterSpacing: "0.05mm",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "flex-end",
+            flex: 1,
+            paddingBottom: "0.2mm",
+            overflow: "hidden",
           }}>
-            {member.hash}
+            <div style={{
+              fontSize: "1.8pt", color: "#c4b5a0",
+              fontFamily: "Courier New, monospace",
+              overflow: "hidden", textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+              letterSpacing: "0.03mm",
+            }}>
+              {member.hash}
+            </div>
           </div>
-          <div style={{
-            fontSize: "3.2pt", color: "#c2400c",
-            fontWeight: "bold", flexShrink: 0,
-            letterSpacing: "0.2mm",
-          }}>
-            VHP BAJRANG DAL
+
+          {/* Right: Signature + Issuer info */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-end",
+              flexShrink: 0,
+              minWidth: "38mm",
+            }}
+          >
+            {/* Signature image */}
+            <img
+              src={signaturePath}
+              alt="Signature"
+              style={{
+                height: "7mm",
+                maxWidth: "30mm",
+                objectFit: "contain",
+                objectPosition: "right bottom",
+                display: "block",
+                marginBottom: "0.3mm",
+              }}
+            />
+            {/* Divider line */}
+            <div style={{ width: "35mm", height: "0.2mm", background: "#c2400c", opacity: 0.5, marginBottom: "0.5mm" }} />
+            {/* Issuer label */}
+            <div style={{ fontSize: "2.5pt", color: "#6b7280", letterSpacing: "0.15mm", textAlign: "right" }}>
+              {ISSUER_LABEL}
+            </div>
+            {/* Issuer name */}
+            <div style={{ fontSize: "4pt", fontWeight: "bold", color: "#111827", textAlign: "right", lineHeight: 1.2 }}>
+              {ISSUER_NAME}
+            </div>
+            {/* Title */}
+            <div style={{ fontSize: "3pt", color: "#c2400c", fontWeight: "600", textAlign: "right", lineHeight: 1.2 }}>
+              {ISSUER_TITLE}
+            </div>
+            {/* Org */}
+            <div style={{ fontSize: "2.8pt", color: "#374151", textAlign: "right", lineHeight: 1.2 }}>
+              {ISSUER_ORG}
+            </div>
           </div>
         </div>
       </div>
